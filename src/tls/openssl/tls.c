@@ -711,7 +711,7 @@ int tls_srtp_keyinfo(const struct tls_conn *tc, enum srtp_suite *suite,
 #ifdef USE_OPENSSL_SRTP
 	static const char *label = "EXTRACTOR-dtls_srtp";
 	size_t key_size, salt_size, size;
-	SRTP_PROTECTION_PROFILE *sel;
+	const SRTP_PROTECTION_PROFILE *sel;
 	uint8_t keymat[256], *p;
 
 	if (!tc || !suite || !cli_key || !srv_key)
