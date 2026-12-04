@@ -967,6 +967,38 @@ int tls_conn_group(const struct tls_conn *tc, uint16_t *group)
 
 
 /**
+ * Check if the handshake of a TLS connection used a HelloRetryRequest
+ *
+ * A (D)TLS 1.3 server sends a HelloRetryRequest when the ClientHello has
+ * no key share for a group the server accepts. It costs an extra round
+ * trip. Always false for (D)TLS 1.2.
+ *
+ * @param tc  TLS Connection
+ * @param hrr Returned true if a HelloRetryRequest was used
+ *
+ * @return 0 if success, ENOSYS if the TLS library can't tell,
+ *         otherwise errorcode
+ */
+int tls_conn_hello_retry(const struct tls_conn *tc, bool *hrr)
+{
+#ifdef USE_BORINGSSL
+	if (!tc || !tc->ssl || !hrr)
+		return EINVAL;
+
+	*hrr = SSL_used_hello_retry_request(tc->ssl) == 1;
+
+	return 0;
+#else
+	/* OpenSSL has no public getter for this */
+	(void)tc;
+	(void)hrr;
+
+	return ENOSYS;
+#endif
+}
+
+
+/**
  * Set the ciphers to use for this TLS context
  *
  * @param tls      TLS Context

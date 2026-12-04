@@ -58,6 +58,7 @@ int tls_srtp_keyinfo(const struct tls_conn *tc, enum srtp_suite *suite,
 const char *tls_cipher_name(const struct tls_conn *tc);
 int tls_conn_version(const struct tls_conn *tc, int *version);
 int tls_conn_group(const struct tls_conn *tc, uint16_t *group);
+int tls_conn_hello_retry(const struct tls_conn *tc, bool *hrr);
 int tls_set_ciphers(struct tls *tls, const char *cipherv[], size_t count);
 int tls_set_servername(struct tls_conn *tc, const char *servername);
 
