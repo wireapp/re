@@ -449,6 +449,11 @@ static void conn_recv(struct tls_conn *tc, struct mbuf *mb)
 		mb->pos += n;
 	}
 
+	/* DTLS 1.3 keeps timers after the handshake: SSL_read() can schedule
+	 * an ACK (e.g. for a retransmitted Finished) on the ACK timer, which
+	 * is only sent from DTLSv1_handle_timeout(). */
+	check_timer(tc);
+
 	mbuf_set_end(mb, mb->pos);
 	mbuf_set_pos(mb, 0);
 
